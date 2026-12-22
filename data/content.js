@@ -230,16 +230,16 @@ window.PORTFOLIO = {
       category: "Product Design",
       status: "Completed",
       time: "Jan – 26 Nov 2026",
-      summary: "A 1.85 m fixed-wing UAV built mostly from cardboard, designed to be assembled in the field within 10 minutes for a problem statement set by the army.",
+      summary: "A 1.85 m fixed-wing UAV built entirely from cardboard, designed to be assembled in the field within 10 minutes for a problem statement set by the army.",
       description: [
         "Garud Pak was our capstone project. The brief was a cheap, expendable UAV that can be carried flat and put together in the field within a 10-minute benchmark. Our answer is a high-wing, single-motor fixed-wing aircraft with a 1,850 mm wingspan and a 1,160 mm cardboard box fuselage.",
-        "The wing is built from cardboard ribs threaded onto a spar and located on the fuselage with dowel pins, so it can be fitted and removed quickly. The motor, ESC, flight controller, GPS, LiDAR and FPV camera all sit inside the fuselage.",
+        "The whole airframe is cardboard, using different thicknesses and flute sizes for different jobs. The wing is built from cardboard ribs threaded onto a spar and located on the fuselage with dowel pins, so it can be fitted and removed quickly. Every control surface is driven by its own SG90 servo, and the motor, ESC, flight controller, GPS, LiDAR and FPV camera all sit inside the fuselage.",
         "I designed the fuselage to fold flat and assemble within the benchmark. We checked the airflow over the wing section with CFD in ANSYS Fluent and the wing's structure in ANSYS Mechanical, and bench-tested the motor and propeller on a thrust stand.",
         "The final assembly is below as a labelled 3D model, with its parts list."
       ],
       boms: [
         { title: "Parts list", link: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/garud-pak", linkText: "Assembly STEP file", items: [
-          { no: 1, part: "Wing", qty: 1, note: "1,850 mm span, 250 mm chord; cardboard ribs on a spar, with ailerons" },
+          { no: 1, part: "Wing", qty: 1, note: "1,850 mm span, 250 mm chord; all-cardboard ribs and skin on a spar, with ailerons" },
           { no: 2, part: "Horizontal tail", qty: 1, note: "550 mm span" },
           { no: 3, part: "Vertical tail", qty: 1, note: "260 mm tall" },
           { no: 4, part: "Fuselage", qty: 1, note: "90 \u00d7 90 \u00d7 1,160 mm cardboard box section that carries the avionics" },
@@ -251,7 +251,7 @@ window.PORTFOLIO = {
           { no: 10, part: "Flight controller, SpeedyBee F405 Wing Mini", qty: 1, note: "Fixed-wing flight controller with power board and shield, on M2 spacers" },
           { no: 11, part: "LiDAR (Luna)", qty: 1, note: "Distance sensor" },
           { no: 12, part: "FPV camera", qty: 1, note: "Live video for the pilot" },
-          { no: 13, part: "Servo, TowerPro SG90", qty: 1, note: "Control-surface servo (one shown in CAD)" }
+          { no: 13, part: "Servo, TowerPro SG90", qty: 1, note: "One per control surface; only one is modelled in the CAD" }
         ] }
       ],
       link: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/garud-pak",
@@ -260,7 +260,8 @@ window.PORTFOLIO = {
         "Wing chord: 250 mm",
         "Length: 1,160 mm",
         "Tail: 550 mm horizontal, 260 mm vertical",
-        "Structure: cardboard ribs, fuselage and laminated sections",
+        "Structure: all cardboard, in different thicknesses and flute sizes",
+        "Control: one SG90 servo per control surface",
         "Motor: Turnigy D2826 2200 kV, 30 A ESC",
         "Flight controller: SpeedyBee F405 Wing Mini",
         "Sensors: GPS, Luna LiDAR, FPV camera",
@@ -298,7 +299,7 @@ window.PORTFOLIO = {
         { type: "image", src: "assets/images/garud-pak/3.jpg", caption: "Wing ribs threaded onto the spar." },
         { type: "image", src: "assets/images/garud-pak/4.jpg", caption: "Cutting the cardboard ribs." },
         { type: "image", src: "assets/images/garud-pak/5.jpg", caption: "Building in the workshop." },
-        { type: "image", src: "assets/images/garud-pak/6.jpg", caption: "Laminated corrugated cardboard, the main structural material." },
+        { type: "image", src: "assets/images/garud-pak/6.jpg", caption: "Laminated corrugated cardboard. The airframe uses different thicknesses and flute sizes." },
         { type: "image", src: "assets/images/garud-pak/7.jpg", caption: "Wing-to-fuselage joint." }
       ]
     },

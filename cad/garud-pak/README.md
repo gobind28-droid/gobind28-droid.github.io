@@ -1,6 +1,6 @@
 # Garud Pak — final assembly
 
-Capstone project: a quick-assembly cardboard fixed-wing UAV (1,850 mm span, 1,160 mm long).
+Capstone project: a quick-assembly, all-cardboard fixed-wing UAV (1,850 mm span, 1,160 mm long).
 
 **[View the labelled 3D assembly on the portfolio →](https://gobind28-droid.github.io/#project/garud-pak)**
 
@@ -22,5 +22,5 @@ Capstone project: a quick-assembly cardboard fixed-wing UAV (1,850 mm span, 1,16
 | 10 | Flight controller, SpeedyBee F405 Wing Mini (FC, power board, shield, 8 M2 spacers) | 1 |
 | 11 | LiDAR (Luna) | 1 |
 | 12 | FPV camera | 1 |
-| 13 | Servo, TowerPro SG90 (one shown in CAD) | 1 |
+| 13 | Servo, TowerPro SG90 (one per control surface; one modelled in CAD) | 1 |
 | | **Total** | **14** |
