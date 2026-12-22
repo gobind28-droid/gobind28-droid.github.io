@@ -28,12 +28,12 @@ window.PORTFOLIO = {
     linkedin: "https://linkedin.com/in/gobind-singh-75301a278",
     github: "https://github.com/gobind28-droid",
     resume: "",                               // e.g. "assets/Gobind-Singh-Resume.pdf"
-    location: "Patiala, India",
+    location: "Gurgaon, India",
     tagline: "I design robots, from the mechanism up to the control loop.",
     about: [
       "I'm a mechatronics engineering student at Thapar Institute of Engineering & Technology (class of 2027). I design mechanisms in CAD, build them, and tune the controllers that run them.",
-      "My main project is Orient, a 3-DOF Stewart-style platform that balances a ball, which I've rebuilt three times. Each revision went after free play in the linkages, and the third has almost none left. I'm now building a scaled-up bipedal robot, based on the open-source Open Duck Mini.",
-      "I lead the mechanical team at Team G-Force and previously led brakes for Team Oorja's go-kart, which finished 6th nationally. I'm looking for master's programmes and roles in robotics and mechanical design."
+      "My main project is Orient, a 3-DOF Stewart-style platform that balances a ball, which I've rebuilt three times. Each revision went after free play in the linkages, and the third has almost none left. I've also built a scaled-up bipedal robot, based on the open-source Open Duck Mini.",
+      "I led the mechanical team at Team G-Force and, before that, the brakes department for Team Oorja's go-kart, which finished 6th nationally. I'm looking for master's programmes and roles in robotics and mechanical design."
     ],
     highlights: [
       { label: "Orient platform", value: "Rev C" },
@@ -142,12 +142,12 @@ window.PORTFOLIO = {
       title: "Bipedal robot",
       subtitle: "A scaled-up Open Duck Mini",
       category: "Legged Robots",
-      status: "In progress",
-      time: "Oct 2026 – present",
+      status: "Completed",
+      time: "Oct – 20 Nov 2026",
       summary: "A scaled-up bipedal walking robot, based on the open-source Open Duck Mini. We built the original first to learn from it.",
       description: [
         "We started by building the <a href=\"https://github.com/apirrone/Open_Duck_Mini\" target=\"_blank\" rel=\"noopener\">Open Duck Mini</a>, an open-source bipedal robot (the black one in the photos). It was our reference: building and running it showed us where its problems were before we committed to a design of our own.",
-        "We are now designing and building a scaled-up version (the blue one). We scaled the design up 1.3×, the largest size that keeps the joint torques within the servos' 30 kg·cm limit. I'm working on the legs, hips and body in SolidWorks, and the parts are 3D printed. The legs are printed and fitted with servos, and the full assembly is coming together."
+        "We then designed and built a scaled-up version (the blue one). We scaled the design up 1.3×, the largest size that keeps the joint torques within the servos' 30 kg·cm limit. I worked on the legs, hips and body in SolidWorks, and the parts were 3D printed and fitted with servos."
       ],
       specs: [
         "Reference design: Open Duck Mini (open source)",
@@ -302,23 +302,6 @@ window.PORTFOLIO = {
         { type: "image", src: "assets/images/garud-pak/6.jpg", caption: "Laminated corrugated cardboard. The airframe uses different thicknesses and flute sizes." },
         { type: "image", src: "assets/images/garud-pak/7.jpg", caption: "Wing-to-fuselage joint." }
       ]
-    },
-    {
-      id: "r3bin",
-      dwg: "GS-05",
-      title: "R3BIN",
-      subtitle: "Smart waste segregation, Fostride",
-      category: "Product Design",
-      status: "Completed",
-      time: "Jun 2025",
-      summary: "A continuous sorting mechanism for a smart bin, so new waste can go in without waiting for the last cycle to finish.",
-      description: [
-        "I built a continuous pipeline sorting mechanism, so new waste can be added while earlier items are still being sorted. I also proposed a new workflow to make sorting faster and set the product apart."
-      ],
-      specs: ["Sorting: continuous pipeline"],
-      tags: ["Mechanism design", "Automation"],
-      learning: [],
-      media: []
     }
   ],
 
@@ -382,8 +365,8 @@ window.PORTFOLIO = {
   ],
 
   experience: [
-    { role: "Mechanical Head", org: "Team G-Force, TIET", time: "Jul 2026 – present",
-      points: ["Lead the mechanical side of the team's robots and teach juniors design and fabrication.", "Manage build deadlines and the team's additive manufacturing."] },
+    { role: "Mechanical Head", org: "Team G-Force, TIET", time: "Jul – Dec 2026",
+      points: ["Led the mechanical side of the team's robots and taught juniors design and fabrication.", "Managed build deadlines and the team's additive manufacturing."] },
     { role: "Production & Assembly Intern", org: "Ramani Precision Machines Pvt. Ltd., Mohali", time: "Jun – Jul 2026",
       points: ["Worked in the production and assembly team on daily shop-floor operations over 45 days.", "Ran and improved mechanical assembly workflows on the production line."] },
     { role: "Brakes Head", org: "Team Oorja, TIET", time: "Oct 2023 – Aug 2025",

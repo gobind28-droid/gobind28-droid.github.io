@@ -287,3 +287,76 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 112%; margin: 0; line-he
 .hotspot.lead .tag { position: absolute; display: flex; align-items: center; gap: 6px; padding: 2px 8px 2px 2px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); white-space: nowrap; transform: translate(0, -50%); font: 500 12px var(--body); }
 .hotspot.lead .tag b { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--dykem); color: var(--on-dykem); font: 700 11px var(--mono); }
 @media (max-width: 520px) { .hotspot.lead .tag > span { display: none; } .hotspot.lead .tag { padding: 2px; } }
+
+/* ============ Redesign: drawing sheet, live hero, register ============ */
+.sheetframe { position: relative; max-width: 1100px; border: 1.5px solid var(--ink); background: color-mix(in srgb, var(--paper) 70%, transparent); padding: 44px 40px 48px 54px; }
+.sheetframe .zx { position: absolute; left: 0; right: 0; top: 0; height: 18px; display: flex; border-bottom: 1px solid var(--line); }
+.sheetframe .zy { position: absolute; left: 0; top: 18px; bottom: 0; width: 18px; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.sheetframe .zx span, .sheetframe .zy span { flex: 1; display: grid; place-items: center; font: 500 10px var(--mono); color: var(--muted); }
+.sheetframe .zx span + span { border-left: 1px solid var(--line); }
+.sheetframe .zy span + span { border-top: 1px solid var(--line); }
+.sheetframe .page { max-width: none; }
+
+.hero2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: stretch; }
+.hero2 h2 { font-size: clamp(40px, 5.6vw, 68px); font-weight: 800; letter-spacing: -.01em; margin-top: 10px; }
+.hero2 .tagline { font: 600 18px var(--body); margin: 14px 0 22px; max-width: 34ch; }
+.titleblock { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); background: var(--sheet); margin-bottom: 22px; }
+.titleblock > div { padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 2px; font-size: 14px; }
+.titleblock > div:nth-child(2n) { border-right: 0; }
+.titleblock > div:nth-last-child(-n+2) { border-bottom: 0; }
+.hero-view { position: relative; display: block; min-height: 380px; border: 1.5px solid var(--ink); background: var(--sheet); color: inherit; text-decoration: none; overflow: hidden;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+.hero-view model-viewer, .hero-view > img { position: absolute; inset: 0 0 64px 0; width: 100%; height: calc(100% - 64px); background: transparent; --poster-color: transparent; object-fit: contain; }
+.hero-view .corner { position: absolute; top: 10px; z-index: 2; }
+.hero-view .corner.tl { left: 12px; } .hero-view .corner.tr { right: 12px; }
+.hero-view .view-cap { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 0 14px; border-top: 1.5px solid var(--ink); background: var(--sheet); }
+.hero-view .vc-t { display: grid; min-width: 0; line-height: 1.25; }
+.hero-view .view-cap b { font: 700 20px var(--display); font-stretch: 112%; }
+.hero-view .vc-t span { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-view:hover .view-cap .label { color: var(--dykem); }
+
+.notes { columns: 2; column-gap: 36px; }
+.notes p { margin: 0 0 16px; break-inside: avoid; color: var(--ink); }
+.note-no { font: 700 13px var(--mono); color: var(--dykem); margin-right: 8px; }
+
+.register { border: 1.5px solid var(--ink); background: var(--sheet); }
+.reg-row { display: grid; grid-template-columns: 88px 64px minmax(0, 1fr) 36px 110px 156px; gap: 14px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.reg-row:last-child { border-bottom: 0; }
+.reg-head { padding-block: 8px; border-bottom: 1.5px solid var(--ink); }
+.reg-head span { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+a.reg-row:hover { background: var(--dykem-soft); }
+a.reg-row:hover .reg-title b { color: var(--dykem); }
+.reg-thumb { width: 88px; height: 62px; border: 1px solid var(--line); background: var(--media-bg); overflow: hidden; }
+.reg-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.reg-dwg, .reg-rev, .reg-date { font: 500 13px var(--mono); font-variant-numeric: tabular-nums; }
+.reg-rev { color: var(--dykem); font-weight: 700; text-align: center; }
+.reg-title { display: grid; gap: 1px; min-width: 0; }
+.reg-title .label { font-size: 10px; }
+.reg-title b { font: 700 18px var(--display); font-stretch: 112%; }
+.reg-title em { font-style: normal; color: var(--muted); font-size: 14px; }
+.reg-cat { font-size: 14px; color: var(--muted); }
+.reg-status { font: 500 12px var(--mono); }
+
+@media (max-width: 1100px) { .reg-row { grid-template-columns: 76px 56px minmax(0, 1fr) 36px 110px; } .reg-date, .reg-head span:nth-child(6) { display: none; } .reg-thumb { width: 76px; height: 54px; } }
+@media (max-width: 960px) {
+  .sheetframe { border: 0; padding: 0; background: none; }
+  .sheetframe .zx, .sheetframe .zy { display: none; }
+  .hero2 { grid-template-columns: 1fr; }
+  .hero-view { min-height: 320px; }
+  .notes { columns: 1; }
+}
+@media (max-width: 600px) {
+  .reg-head { display: none; }
+  .reg-row { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .reg-thumb { grid-row: span 2; width: 72px; height: 54px; }
+  .reg-dwg { display: none; }
+  .reg-rev { display: none; }
+  .reg-status { grid-column: 2; }
+  .titleblock { grid-template-columns: 1fr; }
+  .titleblock > div { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
+  .titleblock > div:last-child { border-bottom: 0 !important; }
+  .hero-view .view-cap { grid-template-columns: 1fr; height: auto; padding: 8px 12px; gap: 0; }
+  .hero-view .view-cap .label { display: none; }
+}
+
+.facts + .block { margin-top: 64px; }

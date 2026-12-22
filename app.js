@@ -80,37 +80,65 @@
   }
 
   /* ---------- pages ---------- */
+  function register(items) {
+    return '<div class="register" role="table" aria-label="Drawing register">' +
+      '<div class="reg-row reg-head" role="row"><span role="columnheader"></span><span role="columnheader">Dwg</span><span role="columnheader">Title</span><span role="columnheader">Rev</span><span role="columnheader">Status</span><span role="columnheader">Date</span></div>' +
+      list(items, function (p) {
+        var img = firstImage(p);
+        var rev = p.revisions ? p.revisions[p.revisions.length - 1].rev : '–';
+        return '<a class="reg-row" role="row" href="#project/' + esc(p.id) + '">' +
+          '<span class="reg-thumb" role="cell">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + '</span>' +
+          '<span class="reg-dwg" role="cell">' + esc(p.dwg) + '</span>' +
+          '<span class="reg-title" role="cell"><span class="label">' + esc(p.category) + '</span><b>' + esc(p.title) + '</b><em>' + esc(p.subtitle || p.summary) + '</em></span>' +
+          '<span class="reg-rev" role="cell">' + esc(rev) + '</span>' +
+          '<span class="reg-status status' + (isLive(p.status) ? ' live' : '') + '" role="cell">' + esc(p.status) + '</span>' +
+          '<span class="reg-date" role="cell">' + esc(p.time) + '</span>' +
+        '</a>';
+      }) + '</div>';
+  }
+
   function pageAbout() {
     var P = D.profile;
-    var parts = P.name.split(' ');
     var feat = D.projects.filter(function (p) { return p.featured; })[0] || D.projects[0];
-    var img = firstImage(feat);
-    return '<section class="block hero">' +
-        '<div class="label">' + esc(P.title) + ' · ' + esc(P.location || '') + '</div>' +
-        '<h2>' + esc(parts[0]) + ' <span>' + esc(parts.slice(1).join(' ')) + '</span></h2>' +
-        '<p class="tagline">' + esc(P.tagline) + '</p>' +
-        list(P.about, function (t) { return '<p>' + t + '</p>'; }) +
-        '<div class="btn-row">' +
-          '<a class="btn primary" href="#projects">See the projects</a>' +
-          (P.resume ? '<a class="btn" href="' + esc(P.resume) + '" target="_blank" rel="noopener">Résumé ↗</a>' : '') +
-          '<a class="btn" href="#contact">Get in touch</a>' +
+    var model = null;
+    (feat.media || []).forEach(function (m) { if (!model && m.type === 'model') model = m; });
+    var view = model
+      ? (ensureModelViewer(), '<model-viewer src="' + esc(model.src) + '"' + (model.poster ? ' poster="' + esc(model.poster) + '"' : '') + ' camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" camera-orbit="-40deg 68deg 90%" shadow-intensity="1" exposure="1.1" alt="Rotating 3D model of ' + esc(feat.title) + '"></model-viewer>')
+      : (firstImage(feat) ? '<img src="' + esc(firstImage(feat)) + '" alt="' + esc(feat.title) + '">' : '');
+    return '<section class="block hero2">' +
+        '<div class="hero-text">' +
+          '<div class="label">Portfolio · ' + esc(P.title) + '</div>' +
+          '<h2>' + esc(P.name) + '</h2>' +
+          '<p class="tagline">' + esc(P.tagline) + '</p>' +
+          '<div class="titleblock">' +
+            '<div><span class="label">Discipline</span><span>' + esc(P.title) + '</span></div>' +
+            '<div><span class="label">Based in</span><span>' + esc(P.location || '') + '</span></div>' +
+            '<div><span class="label">Degree</span><span>' + esc((D.education[0] || {}).degree || '') + ', ' + esc((D.education[0] || {}).time || '') + '</span></div>' +
+            '<div><span class="label">Looking for</span><span>Master\'s programmes · robotics roles</span></div>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<a class="btn primary" href="#projects">Drawing register →</a>' +
+            (P.resume ? '<a class="btn" href="' + esc(P.resume) + '" target="_blank" rel="noopener">Résumé ↗</a>' : '') +
+            '<a class="btn" href="#contact">Get in touch</a>' +
+          '</div>' +
         '</div>' +
-        (P.highlights && P.highlights.length ? '<div class="facts">' + list(P.highlights, function (h) {
-          return '<div><span class="label">' + esc(h.label) + '</span><b>' + esc(h.value) + '</b></div>';
-        }) + '</div>' : '') +
+        '<a class="hero-view" href="#project/' + esc(feat.id) + '" aria-label="Open ' + esc(feat.title) + '">' +
+          '<span class="label corner tl">View A</span>' +
+          '<span class="label corner tr">' + esc(feat.dwg) + (feat.revisions ? ' · Rev ' + esc(feat.revisions[feat.revisions.length - 1].rev) : '') + '</span>' +
+          view +
+          '<span class="view-cap"><span class="vc-t"><b>' + esc(feat.title) + '</b><span>' + esc(feat.subtitle || '') + '</span></span><span class="label" style="white-space:nowrap">Rotate · open →</span></span>' +
+        '</a>' +
+      '</section>' +
+      (P.highlights && P.highlights.length ? '<div class="facts">' + list(P.highlights, function (h) {
+        return '<div><span class="label">' + esc(h.label) + '</span><b>' + esc(h.value) + '</b></div>';
+      }) + '</div>' : '') +
+      '<section class="block about-cols">' +
+        '<div class="sec-head"><h2>About</h2><span class="label">Notes</span></div>' +
+        '<div class="notes">' + list(P.about, function (t, i) { return '<p><span class="note-no">' + (i + 1) + '.</span>' + t + '</p>'; }) + '</div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="sec-head"><h2>Featured</h2><span class="label">DWG ' + esc(feat.dwg) + '</span></div>' +
-        '<a class="feature" href="#project/' + esc(feat.id) + '">' +
-          '<div class="ph" style="position:relative">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(feat.title) + '">' : blank(feat)) + '</div>' +
-          '<div class="txt">' +
-            '<span class="label">' + esc(feat.category) + '</span>' +
-            '<h3>' + esc(feat.title) + '</h3>' +
-            '<p style="margin:0;color:var(--muted)">' + esc(feat.summary) + '</p>' +
-            (feat.revisions ? '<p class="label" style="margin:0">Revisions ' + feat.revisions.map(function (r) { return r.rev; }).join(' → ') + '</p>' : '') +
-            '<span class="go label" style="margin-top:auto">Open project →</span>' +
-          '</div>' +
-        '</a>' +
+        '<div class="sec-head"><h2>Drawing register</h2><span class="label">' + D.projects.length + ' projects</span></div>' +
+        register(D.projects) +
       '</section>';
   }
 
@@ -133,15 +161,16 @@
       '<div class="filters" role="group" aria-label="Filter projects">' + list(cats, function (c) {
         return '<button class="filter" type="button" data-filter="' + esc(c) + '" aria-pressed="' + (c === activeFilter) + '">' + esc(c) + '</button>';
       }) + '</div>' +
-      '<div class="grid" id="grid"></div>' +
+      '<div id="grid"></div>' +
     '</section>';
   }
   function renderGrid() {
     var g = document.getElementById('grid');
     if (!g) return;
     var items = D.projects.filter(function (p) { return activeFilter === 'All' || p.category === activeFilter; });
-    g.innerHTML = items.length ? items.map(card).join('') : '<p class="label">No projects in this category yet.</p>';
+    g.innerHTML = items.length ? register(items) : '<p class="label">No projects in this category yet.</p>';
   }
+
 
   function mediaItem(m, p) {
     if (m.type === 'image') return '<img src="' + esc(m.src) + '" alt="' + esc(m.caption || p.title) + '">';
@@ -347,7 +376,10 @@
       case 'contact': html = pageContact(); break;
       default: r = 'about'; html = pageAbout();
     }
-    main.innerHTML = '<div class="page">' + html + '</div>';
+    var zx = '', zy = '';
+    for (var zi = 1; zi <= 8; zi++) zx += '<span>' + zi + '</span>';
+    'ABCDEF'.split('').forEach(function (L) { zy += '<span>' + L + '</span>'; });
+    main.innerHTML = '<div class="sheetframe"><div class="zx" aria-hidden="true">' + zx + '</div><div class="zy" aria-hidden="true">' + zy + '</div><div class="page">' + html + '</div></div>';
     setActive(r);
     if (r === 'projects') renderGrid();
     if (r === 'project') wireGallery(parts[1]);
