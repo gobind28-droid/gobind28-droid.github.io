@@ -23,7 +23,7 @@ window.PORTFOLIO = {
   profile: {
     name: "Gobind Singh",
     title: "Mechatronics Engineer",
-    avatar: "",                               // e.g. "assets/images/profile/gobind.jpg"
+    avatar: "assets/images/profile/gobind.jpg",
     email: "gsingh2_be23@thapar.edu",
     linkedin: "https://linkedin.com/in/gobind-singh-75301a278",
     github: "https://github.com/gobind28-droid",
