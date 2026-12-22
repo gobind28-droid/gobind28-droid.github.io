@@ -226,18 +226,81 @@ window.PORTFOLIO = {
       id: "garud-pak",
       dwg: "GS-04",
       title: "Garud Pak",
-      subtitle: "Quick-assembly cardboard drone",
+      subtitle: "Quick-assembly cardboard fixed-wing UAV",
       category: "Product Design",
-      status: "Ongoing",
-      time: "Jan 2026 – present",
-      summary: "A cardboard drone that folds flat and deploys in under 10 minutes, built for a problem statement set by the army.",
+      status: "Completed",
+      time: "Jan – 26 Nov 2026",
+      summary: "A 1.85 m fixed-wing UAV built mostly from cardboard, designed to be assembled in the field within 10 minutes for a problem statement set by the army.",
       description: [
-        "This is our capstone project. I designed the fuselage to fold flat and be assembled in the field within the 10-minute benchmark set by the problem statement, while keeping it cheap and quick to replace."
+        "Garud Pak was our capstone project. The brief was a cheap, expendable UAV that can be carried flat and put together in the field within a 10-minute benchmark. Our answer is a high-wing, single-motor fixed-wing aircraft with a 1,850 mm wingspan and a 1,160 mm cardboard box fuselage.",
+        "The wing is built from cardboard ribs threaded onto a spar and located on the fuselage with dowel pins, so it can be fitted and removed quickly. The motor, ESC, flight controller, GPS, LiDAR and FPV camera all sit inside the fuselage.",
+        "I designed the fuselage to fold flat and assemble within the benchmark. We checked the airflow over the wing section with CFD in ANSYS Fluent and the wing's structure in ANSYS Mechanical, and bench-tested the motor and propeller on a thrust stand.",
+        "The final assembly is below as a labelled 3D model, with its parts list."
       ],
-      specs: ["Material: cardboard", "Deploy target: 10 minutes or less"],
-      tags: ["CAD", "Design for assembly", "Drones"],
-      learning: [],
-      media: []
+      boms: [
+        { title: "Parts list", link: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/garud-pak", linkText: "Assembly STEP file", items: [
+          { no: 1, part: "Wing", qty: 1, note: "1,850 mm span, 250 mm chord; cardboard ribs on a spar, with ailerons" },
+          { no: 2, part: "Horizontal tail", qty: 1, note: "550 mm span" },
+          { no: 3, part: "Vertical tail", qty: 1, note: "260 mm tall" },
+          { no: 4, part: "Fuselage", qty: 1, note: "90 \u00d7 90 \u00d7 1,160 mm cardboard box section that carries the avionics" },
+          { no: 5, part: "Wing dowel pin", qty: 2, note: "Locate the wing on the fuselage" },
+          { no: 6, part: "Motor, Turnigy D2826 2200 kV", qty: 1, note: "Brushless outrunner, nose-mounted tractor" },
+          { no: 7, part: "Propeller", qty: 1, note: "Three-blade" },
+          { no: 8, part: "ESC, 30 A SimonK", qty: 1, note: "Speed controller for the motor" },
+          { no: 9, part: "GPS module", qty: 1, note: "Position for autonomous flight" },
+          { no: 10, part: "Flight controller, SpeedyBee F405 Wing Mini", qty: 1, note: "Fixed-wing flight controller with power board and shield, on M2 spacers" },
+          { no: 11, part: "LiDAR (Luna)", qty: 1, note: "Distance sensor" },
+          { no: 12, part: "FPV camera", qty: 1, note: "Live video for the pilot" },
+          { no: 13, part: "Servo, TowerPro SG90", qty: 1, note: "Control-surface servo (one shown in CAD)" }
+        ] }
+      ],
+      link: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/garud-pak",
+      specs: [
+        "Wingspan: 1,850 mm",
+        "Wing chord: 250 mm",
+        "Length: 1,160 mm",
+        "Tail: 550 mm horizontal, 260 mm vertical",
+        "Structure: cardboard ribs, fuselage and laminated sections",
+        "Motor: Turnigy D2826 2200 kV, 30 A ESC",
+        "Flight controller: SpeedyBee F405 Wing Mini",
+        "Sensors: GPS, Luna LiDAR, FPV camera",
+        "Assembly target: 10 minutes or less"
+      ],
+      tags: ["SolidWorks", "Creo", "ANSYS Fluent", "ANSYS Mechanical", "Design for assembly", "Fixed-wing UAV"],
+      learning: ["Designing for fast field assembly", "Low-cost structures", "Wing aerodynamics with CFD"],
+      media: [
+        { type: "image", src: "assets/images/garud-pak/1.jpg", caption: "The team with the finished Garud Pak." },
+        { type: "model", src: "assets/models/garud-pak-assembly.glb", poster: "assets/images/garud-pak/poster-assembly.jpg", orbit: "-62deg 58deg 78%", caption: "Final assembly. Numbered labels match the parts list below; the fuselage is shown see-through so the avionics are visible. Drag to rotate, scroll to zoom.", hotspots: [
+          { no: 1, label: "Wing", pos: "0.6475m -0.0003m 0.1583m" },
+          { no: 2, label: "Horizontal tail", pos: "-0.2200m -0.0369m -0.5367m" },
+          { no: 3, label: "Vertical tail", pos: "-0.0086m 0.2049m -0.5253m" },
+          { no: 4, label: "Fuselage", pos: "0.0225m -0.0668m -0.4500m" },
+          { no: 5, label: "Wing dowel pin", pos: "0.0000m -0.0318m 0.0328m" },
+          { no: 6, label: "Motor", pos: "0.0011m -0.0686m 0.5746m", dx: 161, dy: -84 },
+          { no: 7, label: "Propeller", pos: "0.0383m -0.0679m 0.5972m", dx: 105, dy: -23 },
+          { no: 8, label: "ESC", pos: "0.0000m -0.0951m 0.5247m", dx: 146, dy: 28 },
+          { no: 9, label: "GPS", pos: "0.0000m -0.1088m 0.4383m", dx: 161, dy: 83 },
+          { no: 10, label: "Flight controller", pos: "-0.0001m -0.1014m 0.3532m", dx: 145, dy: 125 },
+          { no: 11, label: "LiDAR", pos: "-0.0000m -0.1138m 0.2708m", dx: -75, dy: 109 },
+          { no: 12, label: "FPV camera", pos: "-0.0095m -0.0123m 0.4783m", dx: 144, dy: -107 },
+          { no: 13, label: "Servo", pos: "0.2068m -0.0331m -0.5456m" }
+        ] },
+        { type: "image", src: "assets/images/garud-pak/2.jpg", caption: "Airframe assembled on the floor." },
+        { type: "image", src: "assets/images/garud-pak/8.jpg", caption: "General arrangement drawing: top, front, side and isometric views." },
+        { type: "image", src: "assets/images/garud-pak/9.jpg", caption: "Top view with dimensions: 1,160 mm long, 250 mm wing chord, 550 mm tailplane." },
+        { type: "image", src: "assets/images/garud-pak/10.jpg", caption: "Side view with tail and fuselage dimensions." },
+        { type: "image", src: "assets/images/garud-pak/11.jpg", caption: "Wing drawing: 1,850 mm span, 250 mm chord." },
+        { type: "image", src: "assets/images/garud-pak/12.jpg", caption: "CFD in ANSYS Fluent: velocity vectors around the wing section." },
+        { type: "image", src: "assets/images/garud-pak/13.jpg", caption: "CFD in ANSYS Fluent: 3D view of the flow over the wing section." },
+        { type: "image", src: "assets/images/garud-pak/14.jpg", caption: "ANSYS Mechanical: total deformation of the wing under load." },
+        { type: "video", src: "assets/videos/garud-thrust-test.mp4", poster: "assets/images/garud-pak/poster-thrust.jpg", caption: "Motor and propeller on a thrust stand." },
+        { type: "video", src: "assets/videos/garud-motor-bench.mp4", poster: "assets/images/garud-pak/poster-bench.jpg", caption: "Bench-testing the motor and ESC." },
+        { type: "image", src: "assets/images/garud-pak/3.jpg", caption: "Wing ribs threaded onto the spar." },
+        { type: "image", src: "assets/images/garud-pak/4.jpg", caption: "Cutting the cardboard ribs." },
+        { type: "image", src: "assets/images/garud-pak/5.jpg", caption: "Building in the workshop." },
+        { type: "image", src: "assets/images/garud-pak/6.jpg", caption: "Laminated corrugated cardboard, the main structural material." },
+        { type: "image", src: "assets/images/garud-pak/7.jpg", caption: "Wing-to-fuselage joint." }
+      ]
     },
     {
       id: "r3bin",
@@ -313,7 +376,8 @@ window.PORTFOLIO = {
         { title: "Spacer", qty: 1, software: "Misc part · STEP", image: "assets/cad/orient-b/misc-spacer.jpg", model: "assets/models/orient-b/misc-spacer.glb", note: "Goes between the camera stand and its joint. Not modelled in the final assembly.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/blob/main/cad/orient-rev-b/misc/Spacer%20-%20camera%20stand%20to%20joint%20%28spacer_2%29%20%28x1%29.STEP" },
         { title: "Plate joint, alternate version", software: "Other version · STEP", image: "assets/cad/orient-b/misc-plate-joint-alt.jpg", model: "assets/models/orient-b/misc-plate-joint-alt.glb", note: "Another version of the plate joint (item 6), saved as ggg.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/blob/main/cad/orient-rev-b/other-versions/Plate%20joint%20-%20alternate%20version%20%28ggg%29.STEP" }
       ]
-    }
+    },
+    { title: "Garud Pak: final assembly", software: "SolidWorks / Creo · STEP", image: "assets/images/garud-pak/poster-assembly.jpg", model: "assets/models/garud-pak-assembly.glb", note: "Quick-assembly cardboard fixed-wing UAV, 1,850 mm span. Open the Garud Pak project for the labelled version and parts list.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/garud-pak" }
   ],
 
   experience: [

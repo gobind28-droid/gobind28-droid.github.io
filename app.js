@@ -150,7 +150,13 @@
     if (m.type === 'model') {
       ensureModelViewer();
       var hs = list(m.hotspots, function (h) {
-        return '<button class="hotspot" type="button" slot="hotspot-' + esc(h.no) + '" data-position="' + esc(h.pos) + '" data-normal="' + esc(h.normal) + '"><b>' + esc(h.no) + '</b><span>' + esc(h.label) + '</span></button>';
+        if (h.dx != null || h.dy != null) {
+          var dx = +h.dx || 0, dy = +h.dy || 0, len = Math.sqrt(dx * dx + dy * dy), deg = Math.atan2(dy, dx) * 180 / Math.PI;
+          return '<button class="hotspot lead" type="button" slot="hotspot-' + esc(h.no) + '" data-position="' + esc(h.pos) + '"' + (h.normal ? ' data-normal="' + esc(h.normal) + '"' : '') + '>' +
+            '<i class="line" style="width:' + len.toFixed(0) + 'px;transform:rotate(' + deg.toFixed(1) + 'deg)"></i>' +
+            '<span class="tag" style="left:' + dx + 'px;top:' + dy + 'px' + (dx < 0 ? ';transform:translate(-100%,-50%)' : '') + '"><b>' + esc(h.no) + '</b><span>' + esc(h.label) + '</span></span></button>';
+        }
+        return '<button class="hotspot" type="button" slot="hotspot-' + esc(h.no) + '" data-position="' + esc(h.pos) + '"' + (h.normal ? ' data-normal="' + esc(h.normal) + '"' : '') + '><b>' + esc(h.no) + '</b><span>' + esc(h.label) + '</span></button>';
       });
       return '<model-viewer src="' + esc(m.src) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + (m.orbit ? ' camera-orbit="' + esc(m.orbit) + '"' : '') + ' camera-controls' + (m.hotspots ? ' interaction-prompt="none"' : ' auto-rotate') + ' shadow-intensity="1" exposure="1.1" alt="3D model of ' + esc(p.title) + '">' + hs +
         (m.hotspots ? '<button class="label-toggle" type="button" onclick="this.parentNode.classList.toggle(\'no-labels\');this.textContent=this.parentNode.classList.contains(\'no-labels\')?\'Show labels\':\'Hide labels\'">Hide labels</button>' : '') +
@@ -192,7 +198,7 @@
           list(p.boms || (p.bom ? [{ title: 'Parts list', items: p.bom, link: p.bomLink }] : []), function (T) {
             return '<div class="revs bom"><div class="label" style="margin-bottom:8px">' + esc(T.title) + ' · numbers match the labels on its 3D model</div><table><thead><tr><th>Item</th><th>Part</th><th class="num">Qty</th><th>Notes</th></tr></thead><tbody>' +
               list(T.items, function (x) { return '<tr><td>' + esc(x.no) + '</td><td>' + esc(x.part) + '</td><td class="num">' + esc(x.qty) + '</td><td>' + esc(x.note || '') + '</td></tr>'; }) +
-              '<tr class="total"><td></td><td>Total</td><td class="num">' + T.items.reduce(function (a, x) { return a + x.qty; }, 0) + '</td><td>' + (T.link ? '<a href="' + esc(T.link) + '" target="_blank" rel="noopener">STEP files for every part ↗</a>' : '') + '</td></tr>' +
+              '<tr class="total"><td></td><td>Total</td><td class="num">' + T.items.reduce(function (a, x) { return a + x.qty; }, 0) + '</td><td>' + (T.link ? '<a href="' + esc(T.link) + '" target="_blank" rel="noopener">' + esc(T.linkText || 'STEP files for every part') + ' ↗</a>' : '') + '</td></tr>' +
               '</tbody></table></div>';
           }) +
           '<div class="two">' +

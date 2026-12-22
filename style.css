@@ -279,3 +279,11 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 112%; margin: 0; line-he
 .cad-card h3 .no { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--dykem); color: var(--on-dykem); font: 700 12px var(--mono); margin-right: 8px; vertical-align: 3px; }
 .cad-card.folder .cover::after { content: ""; position: absolute; inset: 8px; border: 1px dashed var(--line); pointer-events: none; }
 .cad-card.folder:hover .go { color: var(--dykem); }
+
+/* Hotspots with leader lines (label offset from its part) */
+.hotspot.lead { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--sheet); transform: translate(-50%, -50%); gap: 0; }
+.hotspot.lead::before { display: none; }
+.hotspot.lead .line { position: absolute; left: 3.5px; top: 3.5px; height: 0; border-top: 1px solid var(--ink); transform-origin: 0 0; }
+.hotspot.lead .tag { position: absolute; display: flex; align-items: center; gap: 6px; padding: 2px 8px 2px 2px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); white-space: nowrap; transform: translate(0, -50%); font: 500 12px var(--body); }
+.hotspot.lead .tag b { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--dykem); color: var(--on-dykem); font: 700 11px var(--mono); }
+@media (max-width: 520px) { .hotspot.lead .tag > span { display: none; } .hotspot.lead .tag { padding: 2px; } }
