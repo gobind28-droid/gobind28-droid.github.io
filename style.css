@@ -271,3 +271,11 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 112%; margin: 0; line-he
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* CAD folders */
+.cad-card .cover .qty { position: absolute; left: 10px; top: 10px; font: 700 12px var(--mono); padding: 3px 8px; background: var(--ink); color: var(--sheet); }
+.cad-card .rotate-btn { position: absolute; right: 10px; bottom: 10px; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); padding: 5px 9px; cursor: pointer; }
+.cad-card .rotate-btn:hover { background: var(--dykem); border-color: var(--dykem); color: var(--on-dykem); }
+.cad-card h3 .no { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--dykem); color: var(--on-dykem); font: 700 12px var(--mono); margin-right: 8px; vertical-align: 3px; }
+.cad-card.folder .cover::after { content: ""; position: absolute; inset: 8px; border: 1px dashed var(--line); pointer-events: none; }
+.cad-card.folder:hover .go { color: var(--dykem); }

@@ -232,19 +232,55 @@
     show(0);
   }
 
+  function cadCover(c) {
+    return c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.title) + '" loading="lazy">' : '';
+  }
+  function cadPartCard(c) {
+    return '<div class="card cad-card">' +
+      '<div class="cover" data-model="' + esc(c.model || '') + '" data-title="' + esc(c.title) + '">' + cadCover(c) +
+        (c.qty ? '<span class="qty">×' + esc(c.qty) + '</span>' : '') +
+        (c.model ? '<button class="rotate-btn" type="button">Rotate in 3D</button>' : '') + '</div>' +
+      '<div class="body"><span class="label">' + esc(c.software || '') + '</span><h3>' + (c.no ? '<span class="no">' + esc(c.no) + '</span>' : '') + esc(c.title) + '</h3>' +
+      (c.note ? '<p class="sub">' + esc(c.note) + '</p>' : '') +
+      (c.files ? '<div class="meta"><a class="label" href="' + esc(c.files) + '" target="_blank" rel="noopener">Source file ↗</a></div>' : '') +
+      '</div></div>';
+  }
   function pageCad() {
     return '<section class="block">' +
-      '<div class="sec-head"><h2>CAD library</h2><span class="label">' + D.cad.length + ' models</span></div>' +
+      '<div class="sec-head"><h2>CAD library</h2><span class="label">' + D.cad.length + (D.cad.length === 1 ? ' folder' : ' items') + '</span></div>' +
       '<div class="grid">' + list(D.cad, function (c) {
-        var cover = c.model ? (ensureModelViewer(), '<model-viewer src="' + esc(c.model) + '" camera-controls auto-rotate style="position:absolute;inset:0;width:100%;height:100%" alt="' + esc(c.title) + '"' + (c.image ? ' poster="' + esc(c.image) + '"' : '') + '></model-viewer>')
-          : (c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.title) + '" loading="lazy">' : '');
-        return '<div class="card cad-card">' +
-          '<div class="cover">' + cover + '</div>' +
+        if (!c.parts) return cadPartCard(c);
+        var n = c.parts.reduce(function (a, x) { return a + (x.qty || 1); }, 0);
+        return '<a class="card cad-card folder" href="#cad/' + esc(c.id) + '">' +
+          '<div class="cover">' + cadCover(c) + '<span class="qty">' + c.parts.length + ' parts · ' + n + ' pcs</span></div>' +
           '<div class="body"><span class="label">' + esc(c.software || '') + '</span><h3>' + esc(c.title) + '</h3>' +
           (c.note ? '<p class="sub">' + esc(c.note) + '</p>' : '') +
-          (c.files ? '<div class="meta"><a class="label" href="' + esc(c.files) + '" target="_blank" rel="noopener">Source files ↗</a></div>' : '') +
-          '</div></div>';
+          '<div class="meta"><span class="label">Folder</span><span class="label go">Open →</span></div>' +
+          '</div></a>';
       }) + '</div></section>';
+  }
+  function findAssemblyMedia(src) {
+    var hit = null;
+    D.projects.forEach(function (p) { (p.media || []).forEach(function (m) { if (m.type === 'model' && m.src === src) hit = { m: m, p: p }; }); });
+    return hit;
+  }
+  function pageCadFolder(id) {
+    var c = D.cad.filter(function (x) { return x.id === id; })[0];
+    if (!c || !c.parts) return pageCad();
+    var hit = findAssemblyMedia(c.model);
+    var m = hit ? hit.m : { type: 'model', src: c.model, poster: c.image };
+    var p = hit ? hit.p : { title: c.title };
+    var n = c.parts.reduce(function (a, x) { return a + (x.qty || 1); }, 0);
+    return '<section class="block">' +
+      '<a class="btn back" href="#cad">← CAD library</a>' +
+      '<div class="sec-head"><h2>' + esc(c.title) + '</h2><span class="label">' + c.parts.length + ' parts · ' + n + ' pieces</span></div>' +
+      '<div class="viewer" id="viewer">' + mediaItem(m, p) + '</div>' +
+      '<div class="caption"><span>' + esc(c.note || '') + '</span>' + (c.files ? '<a class="label" href="' + esc(c.files) + '" target="_blank" rel="noopener">All files ↗</a>' : '') + '</div>' +
+      '<div class="label" style="margin-top:28px">Parts in this assembly · numbers match the labels above · tap Rotate in 3D on any part</div>' +
+      '<div class="grid" style="margin-top:24px">' + list(c.parts, cadPartCard) + '</div>' +
+      (c.misc && c.misc.length ? '<div class="sec-head" style="margin-top:48px"><h2 style="font-size:26px">Misc and other versions</h2><span class="label">Not in the assembly model</span></div>' +
+        '<div class="grid">' + list(c.misc, cadPartCard) + '</div>' : '') +
+    '</section>';
   }
 
   function pageExperience() {
@@ -297,7 +333,7 @@
     switch (r) {
       case 'projects': html = pageProjects(); break;
       case 'project': html = pageProject(parts[1]); break;
-      case 'cad': html = hasCad ? pageCad() : pageAbout(); break;
+      case 'cad': html = hasCad ? (parts[1] ? pageCadFolder(parts[1]) : pageCad()) : pageAbout(); break;
       case 'experience': html = pageExperience(); break;
       case 'skills': html = pageSkills(); break;
       case 'contact': html = pageContact(); break;
@@ -319,6 +355,12 @@
       activeFilter = f.getAttribute('data-filter');
       document.querySelectorAll('.filter').forEach(function (b) { b.setAttribute('aria-pressed', b === f); });
       renderGrid();
+      return;
+    }
+    var rb = e.target.closest('.rotate-btn');
+    if (rb) {
+      var cv = rb.parentNode; ensureModelViewer();
+      cv.innerHTML = '<model-viewer src="' + esc(cv.getAttribute('data-model')) + '" camera-controls auto-rotate camera-orbit="auto auto 160%" shadow-intensity="1" exposure="1.1" style="position:absolute;inset:0;width:100%;height:100%" alt="3D model of ' + esc(cv.getAttribute('data-title')) + '"></model-viewer>';
       return;
     }
     var c = e.target.closest('.copy');
