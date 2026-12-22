@@ -189,10 +189,12 @@
           (p.revisions ? '<div class="revs"><table><thead><tr><th>Rev</th><th>Change</th><th>Result</th></tr></thead><tbody>' +
             list(p.revisions, function (r) { return '<tr' + (r.current ? ' class="current"' : '') + '><td>' + esc(r.rev) + '</td><td>' + esc(r.change) + '</td><td>' + esc(r.result) + '</td></tr>'; }) +
             '</tbody></table></div>' : '') +
-          (p.bom ? '<div class="revs bom"><div class="label" style="margin-bottom:8px">Parts list · numbers match the labels on the 3D model</div><table><thead><tr><th>Item</th><th>Part</th><th class="num">Qty</th><th>Notes</th></tr></thead><tbody>' +
-            list(p.bom, function (b) { return '<tr><td>' + esc(b.no) + '</td><td>' + esc(b.part) + '</td><td class="num">' + esc(b.qty) + '</td><td>' + esc(b.note || '') + '</td></tr>'; }) +
-            '<tr class="total"><td></td><td>Total</td><td class="num">' + p.bom.reduce(function (a, b) { return a + b.qty; }, 0) + '</td><td>' + (p.bomLink ? '<a href="' + esc(p.bomLink) + '" target="_blank" rel="noopener">STEP files for every part ↗</a>' : '') + '</td></tr>' +
-            '</tbody></table></div>' : '') +
+          list(p.boms || (p.bom ? [{ title: 'Parts list', items: p.bom, link: p.bomLink }] : []), function (T) {
+            return '<div class="revs bom"><div class="label" style="margin-bottom:8px">' + esc(T.title) + ' · numbers match the labels on its 3D model</div><table><thead><tr><th>Item</th><th>Part</th><th class="num">Qty</th><th>Notes</th></tr></thead><tbody>' +
+              list(T.items, function (x) { return '<tr><td>' + esc(x.no) + '</td><td>' + esc(x.part) + '</td><td class="num">' + esc(x.qty) + '</td><td>' + esc(x.note || '') + '</td></tr>'; }) +
+              '<tr class="total"><td></td><td>Total</td><td class="num">' + T.items.reduce(function (a, x) { return a + x.qty; }, 0) + '</td><td>' + (T.link ? '<a href="' + esc(T.link) + '" target="_blank" rel="noopener">STEP files for every part ↗</a>' : '') + '</td></tr>' +
+              '</tbody></table></div>';
+          }) +
           '<div class="two">' +
             (p.specs && p.specs.length ? '<div><span class="label">Technical specifications</span><ul class="specs">' + list(p.specs, function (s) { return '<li>' + esc(s) + '</li>'; }) + '</ul></div>' : '') +
             '<div class="stack">' +

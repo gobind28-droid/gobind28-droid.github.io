@@ -1,0 +1,7 @@
+Item,Part,Qty,vs Rev B,SolidWorks file,STEP file,Notes
+1,Base with integrated servo mounts,1,New,Orient_Stewart Platform,components/01 Base with integrated servo mounts (x1).STEP,155 × 156 × 73 mm round pedestal with the three servo mounts built in; replaces the Rev B base plate and motor brackets
+2,Servo motor (RDS3235),3,Same,Motor Mock,components/02 Servo motor (RDS3235) (x3).STEP,Simplified model in CAD; same as Rev B
+3,Servo arm v2.1,6,Same,ArmVers2_1,components/03 Servo arm v2.1 (x6).STEP,"Two per servo, one on each side; same as Rev B"
+4,Connecting link,3,Same,Arm2,components/04 Connecting link (x3).STEP,63 mm link from the servo arms up to the plate; same as Rev B
+5,Plate joint,3,Changed,ggg,components/05 Plate joint (x3).STEP,Revised clevis joining each link to the plate (the ggg version)
+6,Balancing plate,1,Same,Balancing plate,components/06 Balancing plate (x1).STEP,"200 mm disc, three M3 tabs, 3 mm sheet; same as Rev B"
