@@ -147,7 +147,15 @@
     if (m.type === 'image') return '<img src="' + esc(m.src) + '" alt="' + esc(m.caption || p.title) + '">';
     if (m.type === 'video') return '<video src="' + esc(m.src) + '" controls muted playsinline preload="metadata"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + '></video>';
     if (m.type === 'youtube') return '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(m.id) + '" title="' + esc(m.caption || p.title) + '" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    if (m.type === 'model') { ensureModelViewer(); return '<model-viewer src="' + esc(m.src) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + ' camera-controls auto-rotate shadow-intensity="1" exposure="1.1" alt="3D model of ' + esc(p.title) + '"></model-viewer>'; }
+    if (m.type === 'model') {
+      ensureModelViewer();
+      var hs = list(m.hotspots, function (h) {
+        return '<button class="hotspot" type="button" slot="hotspot-' + esc(h.no) + '" data-position="' + esc(h.pos) + '" data-normal="' + esc(h.normal) + '"><b>' + esc(h.no) + '</b><span>' + esc(h.label) + '</span></button>';
+      });
+      return '<model-viewer src="' + esc(m.src) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + (m.orbit ? ' camera-orbit="' + esc(m.orbit) + '"' : '') + ' camera-controls' + (m.hotspots ? ' interaction-prompt="none"' : ' auto-rotate') + ' shadow-intensity="1" exposure="1.1" alt="3D model of ' + esc(p.title) + '">' + hs +
+        (m.hotspots ? '<button class="label-toggle" type="button" onclick="this.parentNode.classList.toggle(\'no-labels\');this.textContent=this.parentNode.classList.contains(\'no-labels\')?\'Show labels\':\'Hide labels\'">Hide labels</button>' : '') +
+        '</model-viewer>';
+    }
     return '';
   }
   function thumb(m, i) {
@@ -180,6 +188,10 @@
           list(p.description, function (t) { return '<p>' + t + '</p>'; }) +
           (p.revisions ? '<div class="revs"><table><thead><tr><th>Rev</th><th>Change</th><th>Result</th></tr></thead><tbody>' +
             list(p.revisions, function (r) { return '<tr' + (r.current ? ' class="current"' : '') + '><td>' + esc(r.rev) + '</td><td>' + esc(r.change) + '</td><td>' + esc(r.result) + '</td></tr>'; }) +
+            '</tbody></table></div>' : '') +
+          (p.bom ? '<div class="revs bom"><div class="label" style="margin-bottom:8px">Parts list · numbers match the labels on the 3D model</div><table><thead><tr><th>Item</th><th>Part</th><th class="num">Qty</th><th>Notes</th></tr></thead><tbody>' +
+            list(p.bom, function (b) { return '<tr><td>' + esc(b.no) + '</td><td>' + esc(b.part) + '</td><td class="num">' + esc(b.qty) + '</td><td>' + esc(b.note || '') + '</td></tr>'; }) +
+            '<tr class="total"><td></td><td>Total</td><td class="num">' + p.bom.reduce(function (a, b) { return a + b.qty; }, 0) + '</td><td>' + (p.bomLink ? '<a href="' + esc(p.bomLink) + '" target="_blank" rel="noopener">STEP files for every part ↗</a>' : '') + '</td></tr>' +
             '</tbody></table></div>' : '') +
           '<div class="two">' +
             (p.specs && p.specs.length ? '<div><span class="label">Technical specifications</span><ul class="specs">' + list(p.specs, function (s) { return '<li>' + esc(s) + '</li>'; }) + '</ul></div>' : '') +

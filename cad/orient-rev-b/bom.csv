@@ -1,0 +1,12 @@
+Item,Part,Qty,SolidWorks file,STEP file,Notes
+1,Base plate,1,Base Plate,components/01 Base plate (x1).STEP,271 × 317 mm base; raised centre mount carries the three motor brackets
+2,Motor bracket,3,Motor Bracket,components/02 Motor bracket (x3).STEP,Holds one servo to the base
+3,Servo motor,3,Motor Mock,components/03 Servo motor (x3).STEP,"RDS3235 digital servo, modelled as a simplified mock-up"
+4,Servo arm v2.1,6,ArmVers2_1,components/04 Servo arm v2.1 (x6).STEP,"Two per servo, one each side of the servo horn"
+5,Connecting link,3,Arm2,components/05 Connecting link (x3).STEP,63 mm link from the servo arms up to the plate
+6,Plate joint,3,plate joint,components/06 Plate joint (x3).STEP,Clevis that joins each link to the balancing plate
+7,Balancing plate,1,Balancing plate,components/07 Balancing plate (x1).STEP,"200 mm disc with three M3 mounting tabs; 3 mm sheet, cut from DXF"
+8,Camera stand,1,cam stand,components/08 Camera stand (x1).STEP,350 mm tapered stand for the overhead camera
+9,"Camera mount, head",1,cam mount,"components/09 Camera mount, head (x1).STEP","Outer end of the camera arm; the camera sits underneath it"
+10,"Camera mount, arm",1,cam_mount_2,"components/10 Camera mount, arm (x1).STEP","Joins the camera head to the top of the stand"
+11,Camera module v2.1,1,Cam V2.1 v1,components/11 Camera module v2.1 (x1).STEP,25 × 24 mm camera board

@@ -57,24 +57,38 @@ window.PORTFOLIO = {
       featured: true,
       summary: "A 3-DOF Stewart-style platform that tilts to keep a ball centred, using an overhead camera for feedback and a PID loop for control.",
       description: [
-        "Orient is a 3-DOF Stewart-style parallel platform. Six hobby servos, arranged in three pairs around the base, drive rod-end linkages up to a clear acrylic plate. A camera on the overhead arm tracks the ball, and a PID controller works out the plate tilt needed to bring it back to the setpoint and drives the servos to get there.",
+        "Orient is a 3-DOF Stewart-style parallel platform. Three servos around the base each drive a pair of arms, which push links up to a clear acrylic plate. A camera on the overhead arm tracks the ball, and a PID controller works out the plate tilt needed to bring it back to the setpoint and drives the servos to get there.",
         "I designed the base, servo mounts, linkages and camera arm in SolidWorks and 3D printed them. Most of the work went into the mechanism. Any free play in the linkages shows up as the ball wandering around the setpoint, because the controller commands an angle the plate doesn't actually reach. Each revision went after that slack.",
         "The photos and videos here are of Rev B, the second iteration."
       ],
       revisions: [
-        { rev: "A", change: "First build (v1): base plate, servo arms, links, plate joints and camera stand designed in SolidWorks; 200 mm balancing plate cut from a DXF profile. Proof of concept for the platform and vision loop.", result: "Working balance; noticeable linkage slack. 3D models below and in the CAD library." },
-        { rev: "B", change: "Redesigned and scaled up the structure; reworked the linkage joints and added the overhead camera arm.", result: "About 85% less free play; stiffer frame. Shown in the photos and videos." },
+        { rev: "A", change: "First build: proof of concept for the platform and vision loop.", result: "Working balance; noticeable linkage slack." },
+        { rev: "B", change: "Redesigned and scaled up the structure; reworked the linkage joints and added the overhead camera arm. Full SolidWorks assembly of 24 parts: labelled 3D model and parts list below.", result: "About 85% less free play; stiffer frame. Shown in the photos and videos." },
         { rev: "C", change: "Third iteration of the joint and linkage design.", result: "Almost no free play left in the linkages.", current: true }
       ],
       specs: [
         "Configuration: 3-DOF parallel platform",
-        "Actuation: 6 hobby servos in 3 pairs, rod-end linkages",
+        "Actuation: 3 RDS3235 servos, each driving a pair of arms",
         "Feedback: overhead camera, vision-based ball tracking",
         "Control: PID on ball position",
         "Response time: under 0.7 s (MATLAB simulation)",
         "Platform: clear acrylic plate on 3D-printed base"
       ],
-      link: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a",
+      link: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b",
+      bomLink: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b",
+      bom: [
+        { no: 1, part: "Base plate", qty: 1, note: "271 \u00d7 317 mm base; raised centre mount carries the motor brackets" },
+        { no: 2, part: "Motor bracket", qty: 3, note: "Holds one servo to the base" },
+        { no: 3, part: "Servo motor", qty: 3, note: "RDS3235 digital servo (simplified mock-up in CAD)" },
+        { no: 4, part: "Servo arm v2.1", qty: 6, note: "Two per servo, one on each side" },
+        { no: 5, part: "Connecting link", qty: 3, note: "63 mm link from the servo arms up to the plate" },
+        { no: 6, part: "Plate joint", qty: 3, note: "Clevis joining each link to the balancing plate" },
+        { no: 7, part: "Balancing plate", qty: 1, note: "200 mm disc, three M3 tabs; 3 mm sheet cut from DXF" },
+        { no: 8, part: "Camera stand", qty: 1, note: "350 mm tapered stand for the overhead camera" },
+        { no: 9, part: "Camera mount, head", qty: 1, note: "Outer end of the camera arm; camera sits underneath" },
+        { no: 10, part: "Camera mount, arm", qty: 1, note: "Joins the camera head to the top of the stand" },
+        { no: 11, part: "Camera module v2.1", qty: 1, note: "25 \u00d7 24 mm camera board" }
+      ],
       tags: ["SolidWorks", "MATLAB", "Simulink", "PID", "Computer vision", "3D printing"],
       learning: ["Backlash and its effect on control", "Parallel-mechanism kinematics", "PID tuning", "Vision-based feedback"],
       media: [
@@ -83,13 +97,24 @@ window.PORTFOLIO = {
         { type: "video", src: "assets/videos/orient-tracking.mp4", poster: "assets/images/orient/poster-tracking.jpg", caption: "Vision loop: the camera feed on screen tracks the ball while the platform responds." },
         { type: "video", src: "assets/videos/orient-motion.mp4", poster: "assets/images/orient/poster-motion.jpg", caption: "Motion test of the platform." },
         { type: "video", src: "assets/videos/orient-calibration.mp4", poster: "assets/images/orient/poster-calibration.jpg", caption: "Working on Orient and calibrating it." },
-        { type: "model", src: "assets/models/orient-a/servo-arm.glb", poster: "assets/cad/orient-a/servo-arm.jpg", caption: "Rev A servo arm (v2.1), 3D model: drag to rotate." },
-        { type: "model", src: "assets/models/orient-a/base-plate.glb", poster: "assets/cad/orient-a/base-plate.jpg", caption: "Rev A base plate, 3D model: drag to rotate." },
-        { type: "image", src: "assets/cad/orient-a/balancing-plate.jpg", caption: "Rev A balancing plate: 200 mm disc with three M3 mounting tabs, drawn for cutting." },
-        { type: "image", src: "assets/images/orient/4.jpg", caption: "Base assembly in SolidWorks: three servo pairs around the base." },
+        { type: "model", src: "assets/models/orient-b/assembly.glb", poster: "assets/cad/orient-b/00-assembly.jpg", orbit: "-55deg 70deg 95%", caption: "Rev B final assembly, 24 parts. Numbered labels match the parts list below. Drag to rotate, scroll to zoom.", hotspots: [
+          { no: 1, label: "Base plate", pos: "-0.0405m 0.0000m 0.1519m", normal: "-0.209m 0.000m 0.978m" },
+          { no: 2, label: "Motor bracket", pos: "-0.0300m 0.0400m -0.0868m", normal: "-0.520m 0.000m -0.854m" },
+          { no: 3, label: "Servo motor", pos: "0.0735m 0.0600m -0.0188m", normal: "0.969m 0.000m 0.247m" },
+          { no: 4, label: "Servo arm v2.1", pos: "-0.0941m 0.0504m 0.0215m", normal: "-0.847m 0.000m 0.531m" },
+          { no: 5, label: "Connecting link", pos: "-0.0040m 0.1011m -0.1495m", normal: "-0.036m 0.000m -0.999m" },
+          { no: 6, label: "Plate joint", pos: "0.1207m 0.1211m 0.0235m", normal: "0.892m 0.000m 0.451m" },
+          { no: 7, label: "Balancing plate", pos: "-0.0075m 0.1291m -0.1725m", normal: "-0.055m 0.000m -0.998m" },
+          { no: 8, label: "Camera stand", pos: "-0.0030m 0.1560m 0.1627m", normal: "-0.015m 0.000m 1.000m" },
+          { no: 9, label: "Camera mount, head", pos: "-0.0019m 0.3834m 0.0475m", normal: "-0.023m 0.000m 1.000m" },
+          { no: 10, label: "Camera mount, arm", pos: "0.0000m 0.3560m 0.1500m", normal: "-0.000m 0.000m 1.000m" },
+          { no: 11, label: "Camera module v2.1", pos: "0.0000m 0.3470m -0.0375m", normal: "-0.000m 0.000m -0.998m" }
+        ] },
+        { type: "image", src: "assets/cad/orient-b/07-balancing-plate-drawing.jpg", caption: "Rev B balancing plate (item 7): 200 mm disc with three M3 mounting tabs, drawn for cutting." },
+        { type: "image", src: "assets/images/orient/4.jpg", caption: "Base assembly in SolidWorks: three servos, each with a pair of arms." },
         { type: "image", src: "assets/images/orient/5.jpg", caption: "Servo pairs and linkage arms, isometric view." },
         { type: "image", src: "assets/images/orient/6.jpg", caption: "Full assembly with the camera arm." },
-        { type: "image", src: "assets/images/orient/2.jpg", caption: "On the bench during assembly, with all six servos fitted." },
+        { type: "image", src: "assets/images/orient/2.jpg", caption: "On the bench during assembly, with all three servos fitted." },
         { type: "image", src: "assets/images/orient/3.jpg", caption: "Side view of the linkages and acrylic plate." },
         { type: "image", src: "assets/images/orient/7.jpg", caption: "Receiving certificates at TIET's Experiential Learning Centre." }
       ]
@@ -229,15 +254,18 @@ window.PORTFOLIO = {
     },
   */
   cad: [
-    { title: "Orient base plate", software: "SolidWorks · Rev A", image: "assets/cad/orient-a/base-plate.jpg", model: "assets/models/orient-a/base-plate.glb", note: "387 × 357 mm base with a central electronics mount.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" },
-    { title: "Orient balancing plate", software: "SolidWorks · DXF · Rev A", image: "assets/cad/orient-a/balancing-plate.jpg", note: "200 mm plate with three M3 mounting tabs, exported as a 2D profile for cutting.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" },
-    { title: "Orient servo arm v2.1", software: "SolidWorks · Rev A", image: "assets/cad/orient-a/servo-arm.jpg", model: "assets/models/orient-a/servo-arm.glb", note: "Curved crank arm that fits the servo horn.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" },
-    { title: "Orient connecting link", software: "SolidWorks · Rev A", image: "assets/cad/orient-a/link.jpg", model: "assets/models/orient-a/link.glb", note: "63 mm link between servo arm and plate.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" },
-    { title: "Orient plate joint", software: "SolidWorks · Rev A", image: "assets/cad/orient-a/plate-joint.jpg", model: "assets/models/orient-a/plate-joint.glb", note: "Clevis that connects each link to the balancing plate.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" },
-    { title: "Orient motor bracket", software: "SolidWorks · Rev A", image: "assets/cad/orient-a/motor-bracket.jpg", model: "assets/models/orient-a/motor-bracket.glb", note: "65 mm bracket that holds a servo to the base.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" },
-    { title: "Orient camera stand", software: "SolidWorks · Rev A", image: "assets/cad/orient-a/camera-stand.jpg", model: "assets/models/orient-a/camera-stand.glb", note: "334 mm tapered stand that holds the camera above the plate.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" },
-    { title: "Orient camera mount", software: "SolidWorks · Rev A", image: "assets/cad/orient-a/camera-mount.jpg", model: "assets/models/orient-a/camera-mount.glb", note: "Overhead arm that holds the camera; three iterations in the source files.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" },
-    { title: "Orient spacer", software: "SolidWorks · Rev A", image: "assets/cad/orient-a/spacer.jpg", model: "assets/models/orient-a/spacer.glb", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-a" }
+    { title: "Orient Rev B: final assembly", software: "SolidWorks · Rev B · 24 parts", image: "assets/cad/orient-b/00-assembly.jpg", model: "assets/models/orient-b/assembly.glb", note: "The full platform with every part in position. Open the Orient project for the labelled version and parts list.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b" },
+    { title: "Orient base plate", software: "SolidWorks · Rev B · item 1 · qty 1", image: "assets/cad/orient-b/01-base-plate.jpg", model: "assets/models/orient-b/01-base-plate.glb", note: "271 \u00d7 317 mm base; raised centre mount carries the motor brackets.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient motor bracket", software: "SolidWorks · Rev B · item 2 · qty 3", image: "assets/cad/orient-b/02-motor-bracket.jpg", model: "assets/models/orient-b/02-motor-bracket.glb", note: "Holds one servo to the base.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient servo motor", software: "SolidWorks · Rev B · item 3 · qty 3", image: "assets/cad/orient-b/03-servo-motor.jpg", model: "assets/models/orient-b/03-servo-motor.glb", note: "RDS3235 digital servo (simplified mock-up in CAD).", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient servo arm v2.1", software: "SolidWorks · Rev B · item 4 · qty 6", image: "assets/cad/orient-b/04-servo-arm-v2-1.jpg", model: "assets/models/orient-b/04-servo-arm-v2-1.glb", note: "Two per servo, one on each side.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient connecting link", software: "SolidWorks · Rev B · item 5 · qty 3", image: "assets/cad/orient-b/05-connecting-link.jpg", model: "assets/models/orient-b/05-connecting-link.glb", note: "63 mm link from the servo arms up to the plate.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient plate joint", software: "SolidWorks · Rev B · item 6 · qty 3", image: "assets/cad/orient-b/06-plate-joint.jpg", model: "assets/models/orient-b/06-plate-joint.glb", note: "Clevis joining each link to the balancing plate.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient balancing plate", software: "SolidWorks · Rev B · item 7 · qty 1", image: "assets/cad/orient-b/07-balancing-plate.jpg", model: "assets/models/orient-b/07-balancing-plate.glb", note: "200 mm disc, three M3 tabs; 3 mm sheet cut from DXF.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient camera stand", software: "SolidWorks · Rev B · item 8 · qty 1", image: "assets/cad/orient-b/08-camera-stand.jpg", model: "assets/models/orient-b/08-camera-stand.glb", note: "350 mm tapered stand for the overhead camera.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient camera mount, head", software: "SolidWorks · Rev B · item 9 · qty 1", image: "assets/cad/orient-b/09-camera-mount-head.jpg", model: "assets/models/orient-b/09-camera-mount-head.glb", note: "Outer end of the camera arm; camera sits underneath.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient camera mount, arm", software: "SolidWorks · Rev B · item 10 · qty 1", image: "assets/cad/orient-b/10-camera-mount-arm.jpg", model: "assets/models/orient-b/10-camera-mount-arm.glb", note: "Joins the camera head to the top of the stand.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" },
+    { title: "Orient camera module v2.1", software: "SolidWorks · Rev B · item 11 · qty 1", image: "assets/cad/orient-b/11-camera-module-v2-1.jpg", model: "assets/models/orient-b/11-camera-module-v2-1.glb", note: "25 \u00d7 24 mm camera board.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/orient-rev-b/components" }
   ],
 
   experience: [

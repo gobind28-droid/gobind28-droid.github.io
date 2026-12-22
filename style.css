@@ -172,7 +172,17 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 112%; margin: 0; line-he
 .viewer > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .viewer img, .viewer video { object-fit: contain; }
 .viewer iframe { border: 0; }
-.viewer model-viewer { --poster-color: transparent; background: transparent; }
+.viewer model-viewer { --poster-color: transparent; background: transparent; --min-hotspot-opacity: 1; }
+.hotspot { display: flex; align-items: center; gap: 6px; padding: 2px 8px 2px 2px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); font: 500 12px var(--body); white-space: nowrap; cursor: default; transform: translate(10px, -50%); box-shadow: 2px 2px 0 rgba(0,0,0,.08); }
+.hotspot b { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--dykem); color: var(--on-dykem); font: 700 11px var(--mono); }
+.hotspot::before { content: ""; position: absolute; left: -10px; top: 50%; width: 10px; border-top: 1px solid var(--ink); }
+.no-labels .hotspot { display: none; }
+.label-toggle { position: absolute; right: 10px; bottom: 10px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); padding: 5px 9px; cursor: pointer; }
+.revs .num { text-align: right; font-variant-numeric: tabular-nums; }
+.bom td:first-child { font: 700 15px var(--mono); }
+.bom td:nth-child(3) { font: 700 15px var(--mono); }
+.bom tr.total td { border-bottom: 0; border-top: 1.5px solid var(--ink); font-weight: 600; }
+@media (max-width: 520px) { .hotspot span { display: none; } .hotspot { padding: 2px; } .bom td:nth-child(4), .bom th:nth-child(4) { display: none; } }
 .caption { background: var(--sheet); border: 1.5px solid var(--ink); border-bottom: 0; padding: 8px 14px; display: flex; justify-content: space-between; gap: 12px; }
 .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px; background: var(--sheet); border: 1.5px solid var(--ink); border-bottom: 0; }
 .thumb { flex: none; width: 92px; height: 68px; border: 1.5px solid var(--line); background: var(--media-bg); cursor: pointer; padding: 0; position: relative; overflow: hidden; color: var(--muted); font: 500 10px var(--mono); letter-spacing: .08em; }
