@@ -360,3 +360,14 @@ a.reg-row:hover .reg-title b { color: var(--dykem); }
 }
 
 .facts + .block { margin-top: 64px; }
+
+/* Background: outline drawing of the biped, generated from its CAD (hidden lines removed) */
+.bg-drawing { position: fixed; right: 2vw; bottom: 3vh; height: 90vh; width: auto; max-width: 48vw; aspect-ratio: 308 / 540; pointer-events: none; z-index: 0;
+  background: var(--ink); opacity: .12;
+  -webkit-mask: url(assets/images/biped-outline.svg) no-repeat center / contain; mask: url(assets/images/biped-outline.svg) no-repeat center / contain; }
+:root[data-theme="dark"] .bg-drawing { opacity: .14; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bg-drawing { opacity: .14; } }
+.app { position: relative; z-index: 1; }
+.sheetframe { background: color-mix(in srgb, var(--paper) 30%, transparent); }
+@media (max-width: 960px) { .bg-drawing { height: 70vh; max-width: none; right: -10vw; bottom: 2vh; opacity: .06; } }
+@media print { .bg-drawing { display: none; } }
