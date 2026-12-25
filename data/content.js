@@ -155,7 +155,7 @@ window.PORTFOLIO = {
         "Scale limit: servo torque, 30 kg·cm",
         "Actuators: Feetech STS3215 serial bus servos",
         "Build: 3D-printed structure, TPU foot pads",
-        "Height: 525 mm", "Servos: 14", "Parts: 46 (21 different)"
+        "Height: 525 mm", "Servos: 14", "Parts: 45 (21 different)"
       ],
       link: "https://github.com/gobind28-droid/gobind28-droid.github.io/tree/main/cad/biped",
       boms: [
@@ -179,7 +179,7 @@ window.PORTFOLIO = {
           { no: 17, part: "Foot", qty: 2, note: "Main foot" },
           { no: 18, part: "Foot side plate, 4 mm", qty: 2, note: "4 mm side plate on each foot" },
           { no: 19, part: "Foot side plate, 16 mm", qty: 2, note: "16 mm side plate on each foot" },
-          { no: 20, part: "Foot pad, TPU", qty: 4, note: "Printed in TPU for grip, two per foot" },
+          { no: 20, part: "Foot pad, TPU", qty: 3, note: "Printed in TPU for grip" },
           { no: 21, part: "Servo, Feetech STS3215", qty: 14, note: "Feetech STS3215 serial bus servo, the model includes its case, horns, screws and connectors" }
         ] }
       ],
@@ -187,28 +187,28 @@ window.PORTFOLIO = {
       learning: ["Learning from an open-source design", "Scaling a mechanism to an actuator torque limit"],
       media: [
         { type: "image", src: "assets/images/biped/1.jpg", caption: "Our scaled-up version (blue, left) next to the Open Duck Mini we built as a reference (black, right)." },
-        { type: "model", src: "assets/models/biped/assembly.glb", poster: "assets/cad/biped/00-assembly.jpg", orbit: "60deg 72deg 112%", caption: "Final assembly of the scaled-up biped, 46 parts. Numbered labels match the parts list below. Drag to rotate, scroll to zoom.", hotspots: [
+        { type: "model", src: "assets/models/biped/assembly.glb", poster: "assets/cad/biped/00-assembly.jpg", orbit: "60deg 72deg 112%", caption: "Final assembly of the scaled-up biped, 45 parts. Numbered labels match the parts list below. Drag to rotate, scroll to zoom.", hotspots: [
           { no: 1, label: "Head", pos: "0.1380m 0.4650m 0.0892m", dx: -220, dy: -49 },
-          { no: 2, label: "Head roll mount", pos: "0.1207m 0.5130m 0.0270m", dx: 181, dy: -40 },
+          { no: 2, label: "Head roll mount", pos: "0.1207m 0.5130m 0.0270m", dx: 181, dy: -39 },
           { no: 3, label: "Yaw-to-roll bracket", pos: "0.0806m 0.4830m 0.0116m", dx: 190, dy: 45 },
           { no: 4, label: "Pitch-to-yaw bracket", pos: "0.0505m 0.4651m 0.0205m", dx: -237, dy: -80 },
           { no: 5, label: "Neck link", pos: "0.0560m 0.3916m 0.0256m", dx: 215, dy: 11 },
           { no: 6, label: "Torso top cover", pos: "0.0893m 0.3627m 0.0689m", dx: -214, dy: -93 },
           { no: 7, label: "Torso front cover", pos: "0.0993m 0.2889m 0.0361m", dx: 203, dy: 66 },
-          { no: 8, label: "Back cover", pos: "-0.0982m 0.3136m 0.0552m", dx: -143, dy: -46 },
+          { no: 8, label: "Back cover", pos: "-0.0982m 0.3136m 0.0552m", dx: -143, dy: -45 },
           { no: 9, label: "Torso bottom cover", pos: "0.0893m 0.2596m 0.0689m", dx: 236, dy: 146 },
           { no: 10, label: "Trunk frame, top", pos: "0.0559m 0.3445m 0.0228m", dx: 213, dy: 21 },
           { no: 11, label: "Trunk frame, bottom", pos: "0.0381m 0.2582m 0.0352m", dx: 232, dy: 110 },
           { no: 12, label: "Hip roll mount, top", pos: "0.0396m 0.3013m 0.0495m", dx: -207, dy: -35 },
           { no: 13, label: "Hip roll mount, bottom", pos: "0.0351m 0.2612m 0.0505m", dx: -204, dy: 32 },
           { no: 14, label: "Roll-to-pitch, left", pos: "0.0445m 0.2704m -0.0395m", dx: 169, dy: 20 },
-          { no: 15, label: "Roll-to-pitch, right", pos: "0.0448m 0.2856m 0.1215m", dx: -147, dy: -11 },
+          { no: 15, label: "Roll-to-pitch, right", pos: "0.0448m 0.2856m 0.1215m", dx: -146, dy: -11 },
           { no: 16, label: "Leg link", pos: "0.0190m 0.1355m 0.1091m", dx: -150, dy: -33 },
           { no: 17, label: "Foot", pos: "0.0409m 0.0359m 0.1144m", dx: -156, dy: -75 },
-          { no: 18, label: "Foot side plate, 4 mm", pos: "0.0621m 0.0149m 0.1286m", dx: -154, dy: -2 },
+          { no: 18, label: "Foot side plate, 4 mm", pos: "0.0621m 0.0149m 0.1286m", dx: -153, dy: -2 },
           { no: 19, label: "Foot side plate, 16 mm", pos: "0.0434m 0.0130m 0.1046m", dx: 284, dy: -5 },
           { no: 20, label: "TPU foot pad", pos: "0.0415m 0.0030m 0.1050m", dx: -165, dy: -49 },
-          { no: 21, label: "STS3215 servo", pos: "0.1167m 0.4923m 0.0111m", dx: 169, dy: -5 }
+          { no: 21, label: "STS3215 servo", pos: "0.1167m 0.4940m 0.0103m", dx: 168, dy: -3 }
         ] },
         { type: "video", src: "assets/videos/biped-walk-1.mp4", poster: "assets/images/biped/poster-walk-1.jpg", caption: "Open Duck Mini reference build: walking test." },
         { type: "video", src: "assets/videos/biped-walk-2.mp4", poster: "assets/images/biped/poster-walk-2.jpg", caption: "Open Duck Mini: walking and turning on the floor." },
@@ -371,7 +371,7 @@ window.PORTFOLIO = {
     {
       id: "biped",
       title: "Bipedal robot: final assembly",
-      software: "SolidWorks · 46 parts",
+      software: "SolidWorks · 45 parts",
       image: "assets/cad/biped/00-assembly.jpg",
       model: "assets/models/biped/assembly.glb",
       note: "The scaled-up Open Duck Mini with every part in position. Numbered labels match the parts below.",
@@ -396,7 +396,7 @@ window.PORTFOLIO = {
         { no: 17, title: "Foot", qty: 2, software: "SolidWorks · STEP", image: "assets/cad/biped/17-foot.jpg", model: "assets/models/biped/17-foot.glb", note: "Main foot.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/blob/main/cad/biped/components/17%20Foot%20%28x2%29.STEP" },
         { no: 18, title: "Foot side plate, 4 mm", qty: 2, software: "SolidWorks · STEP", image: "assets/cad/biped/18-foot-side-plate-4-mm.jpg", model: "assets/models/biped/18-foot-side-plate-4-mm.glb", note: "4 mm side plate on each foot.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/blob/main/cad/biped/components/18%20Foot%20side%20plate%2C%204%20mm%20%28x2%29.STEP" },
         { no: 19, title: "Foot side plate, 16 mm", qty: 2, software: "SolidWorks · STEP", image: "assets/cad/biped/19-foot-side-plate-16-mm.jpg", model: "assets/models/biped/19-foot-side-plate-16-mm.glb", note: "16 mm side plate on each foot.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/blob/main/cad/biped/components/19%20Foot%20side%20plate%2C%2016%20mm%20%28x2%29.STEP" },
-        { no: 20, title: "Foot pad, TPU", qty: 4, software: "SolidWorks · STEP", image: "assets/cad/biped/20-foot-pad-tpu.jpg", model: "assets/models/biped/20-foot-pad-tpu.glb", note: "Printed in TPU for grip, two per foot.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/blob/main/cad/biped/components/20%20Foot%20pad%2C%20TPU%20%28x4%29.STEP" },
+        { no: 20, title: "Foot pad, TPU", qty: 3, software: "SolidWorks · STEP", image: "assets/cad/biped/20-foot-pad-tpu.jpg", model: "assets/models/biped/20-foot-pad-tpu.glb", note: "Printed in TPU for grip.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/blob/main/cad/biped/components/20%20Foot%20pad%2C%20TPU%20%28x3%29.STEP" },
         { no: 21, title: "Servo, Feetech STS3215", qty: 14, software: "SolidWorks · STEP", image: "assets/cad/biped/21-servo-feetech-sts3215.jpg", model: "assets/models/biped/21-servo-feetech-sts3215.glb", note: "Feetech STS3215 serial bus servo, the model includes its case, horns, screws and connectors.", files: "https://github.com/gobind28-droid/gobind28-droid.github.io/blob/main/cad/biped/components/21%20Servo%2C%20Feetech%20STS3215%20%28x14%29.STEP" }
       ],
       misc: [
