@@ -18,5 +18,5 @@ Item,Part,Qty,SolidWorks / STEP name,STEP file,Notes
 17,Foot,2,foot_new,components/17 Foot (x2).STEP,Main foot
 18,"Foot side plate, 4 mm",2,foot_side_2(24),"components/18 Foot side plate, 4 mm (x2).STEP",4 mm side plate on each foot
 19,"Foot side plate, 16 mm",2,foot_side_3(24),"components/19 Foot side plate, 16 mm (x2).STEP",16 mm side plate on each foot
-20,"Foot pad, TPU",3,foot_tpu,"components/20 Foot pad, TPU (x3).STEP","Printed in TPU for grip"
+20,"Foot pad, TPU",2,foot_tpu,"components/20 Foot pad, TPU (x2).STEP","Printed in TPU for grip, one per foot"
 21,"Servo, Feetech STS3215",14,STS3215_c,"components/21 Servo, Feetech STS3215 (x14).STEP","Feetech STS3215 serial bus servo, the model includes its case, horns, screws and connectors"

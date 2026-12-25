@@ -6,7 +6,7 @@ A scaled-up (1.3×) version of the open-source [Open Duck Mini](https://github.c
 
 ## Bill of materials
 
-21 different parts, 45 parts in total. Item numbers match the numbered labels on the 3D model.
+21 different parts, 44 parts in total. Item numbers match the numbered labels on the 3D model.
 
 | Item | Part | Qty | SolidWorks / STEP name | Notes |
 |---:|---|---:|---|---|
@@ -29,7 +29,7 @@ A scaled-up (1.3×) version of the open-source [Open Duck Mini](https://github.c
 | 17 | Foot | **2** | `foot_new` | Main foot |
 | 18 | Foot side plate, 4 mm | **2** | `foot_side_2(24)` | 4 mm side plate on each foot |
 | 19 | Foot side plate, 16 mm | **2** | `foot_side_3(24)` | 16 mm side plate on each foot |
-| 20 | Foot pad, TPU | **3** | `foot_tpu` | Printed in TPU for grip |
+| 20 | Foot pad, TPU | **2** | `foot_tpu` | Printed in TPU for grip, one per foot |
 | 21 | Servo, Feetech STS3215 | **14** | `STS3215_c` | Feetech STS3215 serial bus servo, the model includes its case, horns, screws and connectors |
 
 Each servo (item 21) is one Feetech STS3215; its CAD model includes the case, horns, screws and connectors. The same table is in [`bom.csv`](bom.csv).
