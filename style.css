@@ -371,3 +371,6 @@ a.reg-row:hover .reg-title b { color: var(--dykem); }
 .sheetframe { background: color-mix(in srgb, var(--paper) 30%, transparent); }
 @media (max-width: 960px) { .bg-drawing { height: 70vh; max-width: none; right: -10vw; bottom: 2vh; opacity: .06; } }
 @media print { .bg-drawing { display: none; } }
+
+.titleblock > div:nth-child(3) { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+.titleblock > div:nth-child(1), .titleblock > div:nth-child(2) { border-bottom: 1px solid var(--line); }

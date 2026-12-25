@@ -114,7 +114,6 @@
             '<div><span class="label">Discipline</span><span>' + esc(P.title) + '</span></div>' +
             '<div><span class="label">Based in</span><span>' + esc(P.location || '') + '</span></div>' +
             '<div><span class="label">Degree</span><span>' + esc((D.education[0] || {}).degree || '') + ', ' + esc((D.education[0] || {}).time || '') + '</span></div>' +
-            '<div><span class="label">Looking for</span><span>Master\'s programmes · robotics roles</span></div>' +
           '</div>' +
           '<div class="btn-row">' +
             '<a class="btn primary" href="#projects">Drawing register →</a>' +
