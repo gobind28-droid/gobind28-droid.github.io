@@ -351,7 +351,7 @@
         (copyable ? '<button class="copy" type="button" data-copy="' + esc(value) + '">Copy</button>' : '<span></span>') + '</div>';
     }
     return '<section class="block contact"><div class="label">Contact</div><h2 class="big">Let\'s build something that moves.</h2>' +
-      '<p style="color:var(--muted);max-width:60ch;margin:0">I\'m applying to master\'s programmes and looking for roles in robotics, mechatronics and mechanical design. Email is the quickest way to reach me.</p>' +
+      '<p style="color:var(--muted);max-width:60ch;margin:0">Email is the quickest way to reach me.</p>' +
       '<div class="contact-rows">' +
         row('Email', P.email, 'mailto:' + P.email, true) +
         (P.linkedin ? row('LinkedIn', P.linkedin.replace(/^https?:\/\/(www\.)?/, ''), P.linkedin) : '') +

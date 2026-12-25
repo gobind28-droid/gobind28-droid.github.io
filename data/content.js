@@ -33,7 +33,7 @@ window.PORTFOLIO = {
     about: [
       "I'm a mechatronics engineering student at Thapar Institute of Engineering & Technology (class of 2027). I design mechanisms in CAD, build them, and tune the controllers that run them.",
       "My main project is Orient, a 3-DOF Stewart-style platform that balances a ball, which I've rebuilt three times. Each revision went after free play in the linkages, and the third has almost none left. I've also built a scaled-up bipedal robot, based on the open-source Open Duck Mini.",
-      "I led the mechanical team at Team G-Force and, before that, the brakes department for Team Oorja's go-kart, which finished 6th nationally. I'm looking for master's programmes and roles in robotics and mechanical design."
+      "I led the mechanical team at Team G-Force and, before that, the brakes department for Team Oorja's go-kart, which finished 6th nationally."
     ],
     highlights: [
       { label: "Orient platform", value: "Rev C" },
