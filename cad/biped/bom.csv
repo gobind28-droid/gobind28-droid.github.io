@@ -1,0 +1,22 @@
+Item,Part,Qty,SolidWorks / STEP name,STEP file,Notes
+1,Head shell,1,Head model Self,components/01 Head shell (x1).STEP,"Outer head shell, 197 × 198 mm"
+2,Head roll mount,1,Mechanical_Parts_2 - head_roll_mount,components/02 Head roll mount (x1).STEP,Carries the head roll servo
+3,Head yaw-to-roll bracket,1,Mechanical_Parts_2 - head_yaw_to_roll,components/03 Head yaw-to-roll bracket (x1).STEP,Joins the head yaw and roll axes
+4,Head pitch-to-yaw bracket,1,Mechanical_Parts_2 - head_pitch_to_yaw,components/04 Head pitch-to-yaw bracket (x1).STEP,Joins the neck pitch and head yaw axes
+5,Neck link,1,Neck_part,components/05 Neck link (x1).STEP,Neck pitch link
+6,Torso top cover,1,Torso_TOP_Cover1.25x2025,components/06 Torso top cover (x1).STEP,Top of the torso shell
+7,Torso front cover,1,Torso_Front_Cover1.25x2025,components/07 Torso front cover (x1).STEP,"Front of the torso shell, with vents"
+8,Back cover,1,Back,components/08 Back cover (x1).STEP,Back of the torso shell
+9,Torso bottom cover,1,Torso_Bottom_Cover1.25x2025,components/09 Torso bottom cover (x1).STEP,Underside of the torso shell
+10,"Trunk frame, top",1,Mechanical_Parts_2 - trunk_top,"components/10 Trunk frame, top (x1).STEP","Internal trunk frame, upper"
+11,"Trunk frame, bottom",1,Mechanical_Parts_2 - trunk_bottom,"components/11 Trunk frame, bottom (x1).STEP","Internal trunk frame, lower"
+12,"Hip roll mount, top",3,roll motor top,"components/12 Hip roll mount, top (x3).STEP",Holds a hip roll servo (top half)
+13,"Hip roll mount, bottom",2,Mechanical_Parts_2 - roll_motor_bottom,"components/13 Hip roll mount, bottom (x2).STEP",Holds a hip roll servo (bottom half)
+14,"Hip roll-to-pitch bracket, left",1,left_roll_to_pitch,"components/14 Hip roll-to-pitch bracket, left (x1).STEP","Hip bracket from roll to pitch axis, left leg"
+15,"Hip roll-to-pitch bracket, right",1,left_roll_to_right,"components/15 Hip roll-to-pitch bracket, right (x1).STEP","Hip bracket from roll to pitch axis, right leg"
+16,Leg link (thigh and shin),4,Leg_part,components/16 Leg link (thigh and shin) (x4).STEP,Same part used for both thighs and both shins
+17,Foot,2,foot_new,components/17 Foot (x2).STEP,Main foot
+18,"Foot side plate, 4 mm",2,foot_side_2(24),"components/18 Foot side plate, 4 mm (x2).STEP",4 mm side plate on each foot
+19,"Foot side plate, 16 mm",2,foot_side_3(24),"components/19 Foot side plate, 16 mm (x2).STEP",16 mm side plate on each foot
+20,"Foot pad, TPU",4,foot_tpu,"components/20 Foot pad, TPU (x4).STEP","Printed in TPU for grip, two per foot"
+21,"Servo, Feetech STS3215",14,STS3215_c,"components/21 Servo, Feetech STS3215 (x14).STEP","Feetech STS3215 serial bus servo, the model includes its case, horns, screws and connectors"

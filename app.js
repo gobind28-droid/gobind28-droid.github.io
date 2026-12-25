@@ -182,12 +182,12 @@
         if (h.dx != null || h.dy != null) {
           var dx = +h.dx || 0, dy = +h.dy || 0, len = Math.sqrt(dx * dx + dy * dy), deg = Math.atan2(dy, dx) * 180 / Math.PI;
           return '<button class="hotspot lead" type="button" slot="hotspot-' + esc(h.no) + '" data-position="' + esc(h.pos) + '"' + (h.normal ? ' data-normal="' + esc(h.normal) + '"' : '') + '>' +
-            '<i class="line" style="width:' + len.toFixed(0) + 'px;transform:rotate(' + deg.toFixed(1) + 'deg)"></i>' +
-            '<span class="tag" style="left:' + dx + 'px;top:' + dy + 'px' + (dx < 0 ? ';transform:translate(-100%,-50%)' : '') + '"><b>' + esc(h.no) + '</b><span>' + esc(h.label) + '</span></span></button>';
+            '<i class="line" style="width:calc(var(--k,1) * ' + len.toFixed(0) + 'px);transform:rotate(' + deg.toFixed(1) + 'deg)"></i>' +
+            '<span class="tag" style="left:calc(var(--k,1) * ' + dx + 'px);top:calc(var(--k,1) * ' + dy + 'px)' + (dx < 0 ? ';transform:translate(-100%,-50%)' : '') + '"><b>' + esc(h.no) + '</b><span>' + esc(h.label) + '</span></span></button>';
         }
         return '<button class="hotspot" type="button" slot="hotspot-' + esc(h.no) + '" data-position="' + esc(h.pos) + '"' + (h.normal ? ' data-normal="' + esc(h.normal) + '"' : '') + '><b>' + esc(h.no) + '</b><span>' + esc(h.label) + '</span></button>';
       });
-      return '<model-viewer src="' + esc(m.src) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + (m.orbit ? ' camera-orbit="' + esc(m.orbit) + '"' : '') + ' camera-controls' + (m.hotspots ? ' interaction-prompt="none"' : ' auto-rotate') + ' shadow-intensity="1" exposure="1.1" alt="3D model of ' + esc(p.title) + '">' + hs +
+      return '<model-viewer' + (m.hotspots ? ' data-ref="' + (m.ref || 958) + '"' : '') + ' src="' + esc(m.src) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + (m.orbit ? ' camera-orbit="' + esc(m.orbit) + '"' : '') + ' camera-controls' + (m.hotspots ? ' interaction-prompt="none"' : ' auto-rotate') + ' shadow-intensity="1" exposure="1.1" alt="3D model of ' + esc(p.title) + '">' + hs +
         (m.hotspots ? '<button class="label-toggle" type="button" onclick="this.parentNode.classList.toggle(\'no-labels\');this.textContent=this.parentNode.classList.contains(\'no-labels\')?\'Show labels\':\'Hide labels\'">Hide labels</button>' : '') +
         '</model-viewer>';
     }
@@ -411,6 +411,13 @@
     }
   });
 
+  function scaleLabels() {
+    document.querySelectorAll('model-viewer[data-ref]').forEach(function (mv) {
+      var w = mv.getBoundingClientRect().width; if (w) mv.style.setProperty('--k', (w / +mv.getAttribute('data-ref')).toFixed(3));
+    });
+  }
+  window.addEventListener('resize', scaleLabels);
+  new MutationObserver(function () { requestAnimationFrame(scaleLabels); }).observe(main, { childList: true, subtree: true });
   buildSidebar();
   window.addEventListener('hashchange', route);
   route();
